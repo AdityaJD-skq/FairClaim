@@ -18,6 +18,7 @@ import {
   getDefault365kLineItems,
   PolicyAnalysisResponse,
   runDeterministicAuditMirror,
+  shouldDefaultToMock,
 } from "@/lib/api";
 import { PolicyUpload } from "@/components/PolicyUpload";
 import { PolicyXRay } from "@/components/PolicyXRay";
@@ -35,9 +36,9 @@ const STEPS: Array<{ key: StepKey; label: string; icon: typeof Upload }> = [
 
 function FairClaimWorkbench() {
   const searchParams = useSearchParams();
-  const mockFromQuery = searchParams.get("mock") === "true";
+  const mockParam = searchParams.get("mock");
 
-  const [useMock, setUseMock] = useState<boolean>(mockFromQuery);
+  const [useMock, setUseMock] = useState<boolean>(mockParam === "true");
   const [step, setStep] = useState<StepKey>("upload");
   const [policyLoading, setPolicyLoading] = useState(false);
   const [policyError, setPolicyError] = useState<string | null>(null);
@@ -70,8 +71,8 @@ function FairClaimWorkbench() {
   );
 
   useEffect(() => {
-    if (mockFromQuery) setUseMock(true);
-  }, [mockFromQuery]);
+    setUseMock(shouldDefaultToMock());
+  }, [mockParam]);
 
   const recomputeAudit = useCallback(
     async (

@@ -204,6 +204,10 @@ export interface DisputeDraftResponse {
   mailto_url: string;
 }
 
+export const HAS_CONFIGURED_BACKEND = Boolean(
+  process.env.NEXT_PUBLIC_API_BASE_URL
+);
+
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ||
   "http://localhost:8000";
@@ -246,6 +250,20 @@ export function formatINR(amount: number): string {
 export function isMockQueryEnabled(): boolean {
   if (typeof window === "undefined") return false;
   return new URLSearchParams(window.location.search).get("mock") === "true";
+}
+
+export function shouldDefaultToMock(): boolean {
+  if (typeof window === "undefined") return false;
+  const mockParam = new URLSearchParams(window.location.search).get("mock");
+  if (mockParam === "true") return true;
+  if (mockParam === "false") return false;
+  if (
+    window.location.hostname.endsWith(".github.io") &&
+    !HAS_CONFIGURED_BACKEND
+  ) {
+    return true;
+  }
+  return false;
 }
 
 export function getDefault365kLineItems(): BillLineItemInput[] {

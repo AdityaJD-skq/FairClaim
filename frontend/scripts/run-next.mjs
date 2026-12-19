@@ -9,7 +9,11 @@ const nextBin = path.join(frontendDir, "node_modules", "next", "dist", "bin", "n
 const wasmDir = path.join(frontendDir, "node_modules", "@next", "swc-wasm-nodejs");
 
 const env = { ...process.env };
-if (existsSync(path.join(wasmDir, "wasm.js")) && !env.NEXT_DISABLE_SWC_WASM) {
+if (
+  process.platform === "win32" &&
+  existsSync(path.join(wasmDir, "wasm.js")) &&
+  !env.NEXT_DISABLE_SWC_WASM
+) {
   env.NEXT_TEST_WASM = "1";
   env.NEXT_TEST_WASM_DIR = wasmDir;
 }

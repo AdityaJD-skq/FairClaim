@@ -64,6 +64,16 @@ npm.cmd run dev
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated frontend origins for CORS |
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8000` | Backend Cloud Run URL for Next.js frontend |
 
+## Live Deployment (GitHub Pages + Optional Cloud Run)
+Every push to `main` runs `.github/workflows/deploy-pages.yml`:
+1. Runs `pytest -v backend/tests/test_rule_engine.py` on Python 3.12.
+2. Builds a static Next.js export (`frontend/out`) and publishes it to GitHub Pages.
+
+- **Team URL:** https://adityajd-skq.github.io/FairClaim/
+- **One-time GitHub setup:** Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+- **Automatic Demo Mode:** On `*.github.io`, the app runs in deterministic Demo Mode by default (all 3 sample policies, Room-Rent Simulator, editable ₹3.65L Bill Audit Table with ₹88,889 → ₹1,42,222 Flat-Tariff toggle, and `EN`/`HI`/`MR` GRO Dispute Kit work with zero backend errors).
+- **Optional Cloud Run Hook:** Once your FastAPI backend is deployed below, add the repository variable `NEXT_PUBLIC_API_BASE_URL` (under **Settings → Secrets and variables → Actions → Variables**) set to your Cloud Run URL, include `ALLOWED_ORIGINS=https://adityajd-skq.github.io` on Cloud Run, and re-run the workflow.
+
 ## Cloud Run Deployment (Manual)
 ```bash
 # Build from repository root
