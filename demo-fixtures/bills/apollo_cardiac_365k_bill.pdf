@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1589 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+(NETWORK MULTI-SPECIALTY HOSPITAL - ANONYMIZED FINAL BILL) Tj
+T* (Patient Name: [ANONYMIZED] | Claim Ref: CLM-XXXX-4892) Tj
+T* (Procedure: Coronary Angioplasty with Single Drug-Eluting Stent) Tj
+T* (Room Category: Single AC Room \(5 days @ Rs. 9,000/day\)  | Policy Cap: Rs. 5,000/day) Tj
+T* (-----------------------------------------------------------------------) Tj
+T* (1. Single AC Room Rent \(5 days x Rs. 9,000\)         Billed: Rs. 45,000   TPA Cut: Rs. 20,000) Tj
+T* (2. Interventional Cardiologist & Cath-Lab OT        Billed: Rs. 66,000   TPA Cut: Rs. 29,333) Tj
+T* (3. Anesthetist & Specialist Consultations           Billed: Rs. 36,000   TPA Cut: Rs. 16,000) Tj
+T* (4. Nursing Care & Hospital Services                 Billed: Rs. 18,000   TPA Cut: Rs. 8,000) Tj
+T* (5. Drug-Eluting Coronary Stent \(MRP Invoice\)        Billed: Rs. 1,10,000 TPA Cut: Rs. 48,889) Tj
+T* (6. Pharmacy, Cardiac Drugs & Medicines \(MRP\)        Billed: Rs. 45,000   TPA Cut: Rs. 20,000) Tj
+T* (7. Diagnostics, Echo & Pathology                    Billed: Rs. 27,000   TPA Cut: Rs. 12,000) Tj
+T* (8. ICCU Monitoring Stay \(1 day @ Rs. 18,000\)        Billed: Rs. 18,000   TPA Cut: Rs. 8,000) Tj
+T* (-----------------------------------------------------------------------) Tj
+T* (TOTAL BILLED: Rs. 3,65,000 | TOTAL TPA DEDUCTED: Rs. 1,62,222 | TPA PAID: Rs. 2,02,778) Tj
+T* (Scenario A \(Differential Tariff\): Recoverable = Rs. 88,889 \(Fair Payout Rs. 2,91,667\)) Tj
+T* (Scenario B \(Flat Tariff Clause 2c\): Recoverable = Rs. 1,42,222 \(Fair Payout Rs. 3,45,000\)) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1952
+%%EOF

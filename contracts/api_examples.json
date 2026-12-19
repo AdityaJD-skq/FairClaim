@@ -1,0 +1,686 @@
+{
+  "sample_policies": {
+    "star_health_gain": {
+      "policy_id": "star_health_gain",
+      "content_hash": "sample-star-health-gain-sha256",
+      "cache_hit": true,
+      "model_used": "contract-fixture",
+      "pii_redaction_summary": {
+        "total_redacted": 5,
+        "counts_by_type": {
+          "NAME": 1,
+          "PHONE": 1,
+          "PAN": 1,
+          "AADHAAR": 1,
+          "POLICY_ID": 1
+        },
+        "redacted_fields": ["NAME", "PHONE", "PAN", "AADHAAR", "POLICY_ID"]
+      },
+      "policy_terms": {
+        "insurer_name": "Star Health and Allied Insurance",
+        "plan_name": "Star Health Gain",
+        "sum_insured": 500000,
+        "room_rent_limit_type": "percent_of_si",
+        "room_rent_limit_percent": 1.0,
+        "room_rent_cap_per_day": 5000,
+        "icu_limit_per_day": 10000,
+        "copay_percent": 0.0,
+        "ped_waiting_months": 48,
+        "policy_tenure_months": 64,
+        "consumables_covered": false,
+        "restoration_benefit": false,
+        "disease_sub_limits": [
+          "Cataract capped at ₹40,000 per eye",
+          "Modern treatment sub-limit applicable"
+        ],
+        "gro_email": "gro@starhealth.in"
+      },
+      "risk_score": 82,
+      "risk_grade": "High Risk",
+      "clause_risks": [
+        {
+          "id": "room-rent-cap",
+          "title": "1% Room-Rent Cap (₹5,000/day)",
+          "severity": "critical",
+          "category": "Room Rent Trap",
+          "summary": "Upgrading to a ₹9,000/day single room triggers a 44.44% proportionate deduction on Associate Medical Expenses.",
+          "financial_impact_hint": "₹53,333 to ₹1,42,222 exposure on a ₹3.65L hospitalization",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "recommendation": "Stay within ₹5,000/day or obtain the hospital's flat/uniform tariff declaration before discharge."
+        },
+        {
+          "id": "ped-cap-violation",
+          "title": "PED Waiting Period Exceeds 36-Month IRDAI Cap",
+          "severity": "high",
+          "category": "Regulatory Compliance",
+          "summary": "Policy wording lists a 48-month PED waiting period, exceeding the May 29, 2024 Master Circular cap of 36 months.",
+          "financial_impact_hint": "12 months earlier PED eligibility upon renewal/claim review",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Cite the May 29, 2024 Master Circular to enforce the statutory 36-month PED maximum."
+        },
+        {
+          "id": "consumables-excluded",
+          "title": "Non-Payable Consumables Not Covered",
+          "severity": "medium",
+          "category": "Out-of-Pocket Gap",
+          "summary": "Standard List I non-medical consumables (gloves, PPE, syringes, kits) are not covered by base plan.",
+          "financial_impact_hint": "Typically 8%–12% of a surgical hospital bill",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024 (List I)",
+          "recommendation": "Ensure pharmacy/drugs and implants are separated from List I non-payables."
+        },
+        {
+          "id": "disease-sub-limits",
+          "title": "Procedure / Disease Sub-Limits Present",
+          "severity": "medium",
+          "category": "Sub-Limits",
+          "summary": "Fixed rupee caps apply to cataract and specified modern treatments regardless of ₹5,00,000 sum insured.",
+          "financial_impact_hint": "Up to ₹40,000–₹75,000 uncovered per procedure",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Request pre-authorization estimate before scheduling planned procedures."
+        },
+        {
+          "id": "moratorium-protected",
+          "title": "60-Month Moratorium Protection Active",
+          "severity": "low",
+          "category": "Consumer Protection",
+          "summary": "With 64 continuous months completed, the insurer cannot repudiate claims for non-disclosure or misrepresentation except established fraud.",
+          "financial_impact_hint": "Full ₹5,00,000 base sum insured protected against non-disclosure rejections",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Keep prior 5 renewal policy schedules handy to invoke incontestability immediately."
+        }
+      ],
+      "moratorium_status": {
+        "is_protected": true,
+        "months_completed": 64,
+        "months_remaining": 0,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Moratorium active: 64 continuous months completed (≥60-month threshold). Non-disclosure rejections are barred except established fraud."
+      },
+      "ped_compliance": {
+        "declared_months": 48,
+        "irdai_max_months": 36,
+        "is_violation": true,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Non-compliant clause: 48-month PED waiting period exceeds IRDAI May 29, 2024 cap of 36 months."
+      },
+      "room_rent_simulator_defaults": {
+        "sum_insured": 500000,
+        "room_rent_cap_per_day": 5000,
+        "default_actual_room_rent": 9000,
+        "default_days": 5,
+        "default_non_room_bill": 320000
+      }
+    },
+    "niva_bupa_health_plus": {
+      "policy_id": "niva_bupa_health_plus",
+      "content_hash": "sample-niva-bupa-health-plus-sha256",
+      "cache_hit": true,
+      "model_used": "contract-fixture",
+      "pii_redaction_summary": {
+        "total_redacted": 5,
+        "counts_by_type": {
+          "NAME": 1,
+          "PHONE": 1,
+          "PAN": 1,
+          "AADHAAR": 1,
+          "POLICY_ID": 1
+        },
+        "redacted_fields": ["NAME", "PHONE", "PAN", "AADHAAR", "POLICY_ID"]
+      },
+      "policy_terms": {
+        "insurer_name": "Niva Bupa Health Insurance",
+        "plan_name": "Niva Bupa Health+",
+        "sum_insured": 1000000,
+        "room_rent_limit_type": "fixed_per_day",
+        "room_rent_limit_percent": null,
+        "room_rent_cap_per_day": 7500,
+        "icu_limit_per_day": 15000,
+        "copay_percent": 10.0,
+        "ped_waiting_months": 36,
+        "policy_tenure_months": 42,
+        "consumables_covered": false,
+        "restoration_benefit": true,
+        "disease_sub_limits": ["Joint replacement waiting period: 24 months"],
+        "gro_email": "grievance@nivabupa.com"
+      },
+      "risk_score": 58,
+      "risk_grade": "Moderate Risk",
+      "clause_risks": [
+        {
+          "id": "room-rent-cap",
+          "title": "Fixed Room-Rent Cap (₹7,500/day)",
+          "severity": "high",
+          "category": "Room Rent Trap",
+          "summary": "Room tariff exceeding ₹7,500/day triggers proportionate deduction on Associate Medical Expenses unless the hospital bills a flat tariff.",
+          "financial_impact_hint": "25% cut on eligible AME if choosing a ₹10,000/day room",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "recommendation": "Check network hospital room tariffs before planned admission."
+        },
+        {
+          "id": "copay-clause",
+          "title": "10% Mandatory Co-Payment",
+          "severity": "medium",
+          "category": "Cost Sharing",
+          "summary": "You bear 10% of every admissible claim out of pocket after room-rent adjustments.",
+          "financial_impact_hint": "₹30,000–₹35,000 out-of-pocket on a ₹3.5L admissible bill",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Consider opting out of co-pay at renewal if available for your age band."
+        },
+        {
+          "id": "consumables-excluded",
+          "title": "Non-Payable Consumables Excluded",
+          "severity": "medium",
+          "category": "Out-of-Pocket Gap",
+          "summary": "List I disposable items are excluded without a Safeguard/Consumables rider.",
+          "financial_impact_hint": "₹15,000–₹30,000 typical surgical consumables gap",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024 (List I)",
+          "recommendation": "Add consumables rider at renewal to protect against List I deductions."
+        },
+        {
+          "id": "moratorium-pending",
+          "title": "Moratorium Protection Not Yet Active (18 Months Left)",
+          "severity": "low",
+          "category": "Consumer Protection",
+          "summary": "42 continuous months completed; 18 more months required to reach the 60-month IRDAI moratorium threshold.",
+          "financial_impact_hint": "Avoid unnecessary policy breaks that reset continuity",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Renew continuously or port with continuity credit preserved."
+        }
+      ],
+      "moratorium_status": {
+        "is_protected": false,
+        "months_completed": 42,
+        "months_remaining": 18,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "42 of 60 continuous months completed. 18 months remaining until moratorium protection activates."
+      },
+      "ped_compliance": {
+        "declared_months": 36,
+        "irdai_max_months": 36,
+        "is_violation": false,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Compliant: 36-month PED waiting period meets the May 29, 2024 IRDAI maximum limit."
+      },
+      "room_rent_simulator_defaults": {
+        "sum_insured": 1000000,
+        "room_rent_cap_per_day": 7500,
+        "default_actual_room_rent": 10500,
+        "default_days": 5,
+        "default_non_room_bill": 320000
+      }
+    },
+    "hdfc_ergo_optima_restore": {
+      "policy_id": "hdfc_ergo_optima_restore",
+      "content_hash": "sample-hdfc-ergo-optima-restore-sha256",
+      "cache_hit": true,
+      "model_used": "contract-fixture",
+      "pii_redaction_summary": {
+        "total_redacted": 5,
+        "counts_by_type": {
+          "NAME": 1,
+          "PHONE": 1,
+          "PAN": 1,
+          "AADHAAR": 1,
+          "POLICY_ID": 1
+        },
+        "redacted_fields": ["NAME", "PHONE", "PAN", "AADHAAR", "POLICY_ID"]
+      },
+      "policy_terms": {
+        "insurer_name": "HDFC ERGO General Insurance",
+        "plan_name": "HDFC ERGO Optima Restore",
+        "sum_insured": 1000000,
+        "room_rent_limit_type": "no_cap",
+        "room_rent_limit_percent": null,
+        "room_rent_cap_per_day": null,
+        "icu_limit_per_day": null,
+        "copay_percent": 0.0,
+        "ped_waiting_months": 36,
+        "policy_tenure_months": 72,
+        "consumables_covered": true,
+        "restoration_benefit": true,
+        "disease_sub_limits": [],
+        "gro_email": "grievance@hdfcergo.com"
+      },
+      "risk_score": 12,
+      "risk_grade": "Low Risk",
+      "clause_risks": [
+        {
+          "id": "no-room-cap",
+          "title": "No Room-Rent Cap Detected",
+          "severity": "low",
+          "category": "Room Rent Protection",
+          "summary": "All standard hospital room categories are covered without proportionate deduction risk.",
+          "financial_impact_hint": "₹0 proportionate deduction exposure",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "recommendation": "Still audit TPA deductions for unauthorized non-payable or package trimming."
+        },
+        {
+          "id": "moratorium-protected",
+          "title": "60-Month Moratorium Protection Active",
+          "severity": "low",
+          "category": "Consumer Protection",
+          "summary": "72 continuous months completed — claims cannot be repudiated for non-disclosure or misrepresentation except established fraud.",
+          "financial_impact_hint": "Strong incontestability protection on ₹10,00,000 base sum insured",
+          "irdai_citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+          "recommendation": "Preserve annual renewal receipts for full continuity trail."
+        }
+      ],
+      "moratorium_status": {
+        "is_protected": true,
+        "months_completed": 72,
+        "months_remaining": 0,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Moratorium active: 72 continuous months completed (≥60-month threshold). Non-disclosure rejections are barred except established fraud."
+      },
+      "ped_compliance": {
+        "declared_months": 36,
+        "irdai_max_months": 36,
+        "is_violation": false,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Compliant: 36-month PED waiting period meets the May 29, 2024 IRDAI maximum limit."
+      },
+      "room_rent_simulator_defaults": {
+        "sum_insured": 1000000,
+        "room_rent_cap_per_day": null,
+        "default_actual_room_rent": 9000,
+        "default_days": 5,
+        "default_non_room_bill": 320000
+      }
+    }
+  },
+  "policy_analyze": {
+    "request": {
+      "sample_policy_id": "star_health_gain"
+    },
+    "response": {
+      "policy_id": "star_health_gain",
+      "content_hash": "sample-star-health-gain-sha256",
+      "cache_hit": true,
+      "model_used": "contract-fixture",
+      "pii_redaction_summary": {
+        "total_redacted": 5,
+        "counts_by_type": {
+          "NAME": 1,
+          "PHONE": 1,
+          "PAN": 1,
+          "AADHAAR": 1,
+          "POLICY_ID": 1
+        },
+        "redacted_fields": ["NAME", "PHONE", "PAN", "AADHAAR", "POLICY_ID"]
+      },
+      "policy_terms": {
+        "insurer_name": "Star Health and Allied Insurance",
+        "plan_name": "Star Health Gain",
+        "sum_insured": 500000,
+        "room_rent_limit_type": "percent_of_si",
+        "room_rent_limit_percent": 1.0,
+        "room_rent_cap_per_day": 5000,
+        "icu_limit_per_day": 10000,
+        "copay_percent": 0.0,
+        "ped_waiting_months": 48,
+        "policy_tenure_months": 64,
+        "consumables_covered": false,
+        "restoration_benefit": false,
+        "disease_sub_limits": [
+          "Cataract capped at ₹40,000 per eye",
+          "Modern treatment sub-limit applicable"
+        ],
+        "gro_email": "gro@starhealth.in"
+      },
+      "risk_score": 82,
+      "risk_grade": "High Risk",
+      "clause_risks": [
+        {
+          "id": "room-rent-cap",
+          "title": "1% Room-Rent Cap (₹5,000/day)",
+          "severity": "critical",
+          "category": "Room Rent Trap",
+          "summary": "Upgrading to a ₹9,000/day single room triggers a 44.44% proportionate deduction on Associate Medical Expenses.",
+          "financial_impact_hint": "₹53,333 to ₹1,42,222 exposure on a ₹3.65L hospitalization",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "recommendation": "Stay within ₹5,000/day or obtain the hospital's flat/uniform tariff declaration before discharge."
+        }
+      ],
+      "moratorium_status": {
+        "is_protected": true,
+        "months_completed": 64,
+        "months_remaining": 0,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Moratorium active: 64 continuous months completed (≥60-month threshold)."
+      },
+      "ped_compliance": {
+        "declared_months": 48,
+        "irdai_max_months": 36,
+        "is_violation": true,
+        "citation": "IRDAI/HLT/CIR/PRO/84/5/2024",
+        "summary": "Non-compliant clause: 48-month PED waiting period exceeds IRDAI May 29, 2024 cap of 36 months."
+      },
+      "room_rent_simulator_defaults": {
+        "sum_insured": 500000,
+        "room_rent_cap_per_day": 5000,
+        "default_actual_room_rent": 9000,
+        "default_days": 5,
+        "default_non_room_bill": 320000
+      }
+    }
+  },
+  "claim_audit_differential": {
+    "request": {
+      "insurer_name": "Star Health and Allied Insurance",
+      "plan_name": "Star Health Gain",
+      "sum_insured": 500000,
+      "room_rent_cap_per_day": 5000,
+      "actual_room_rent_per_day": 9000,
+      "days_admitted": 5,
+      "is_flat_tariff": false,
+      "copay_percent": 0.0,
+      "policy_tenure_months": 64,
+      "ped_waiting_months": 48,
+      "claim_rejected_for_non_disclosure": false,
+      "line_items": [
+        {
+          "id": "li-room",
+          "description": "Single AC Room Rent (5 days @ ₹9,000/day)",
+          "category": "room_rent",
+          "billed_amount": 45000,
+          "tpa_deducted": 20000
+        },
+        {
+          "id": "li-surgeon",
+          "description": "Interventional Cardiologist & Cath-Lab OT Charges",
+          "category": "surgeon_ot",
+          "billed_amount": 66000,
+          "tpa_deducted": 29333
+        },
+        {
+          "id": "li-doctor",
+          "description": "Anesthetist & Daily Specialist Consultations",
+          "category": "doctor_consultation",
+          "billed_amount": 36000,
+          "tpa_deducted": 16000
+        },
+        {
+          "id": "li-nursing",
+          "description": "Nursing Care & In-Patient Hospital Services",
+          "category": "nursing_hospital_services",
+          "billed_amount": 18000,
+          "tpa_deducted": 8000
+        },
+        {
+          "id": "li-stent",
+          "description": "Drug-Eluting Coronary Stent (MRP Implant Invoice)",
+          "category": "implants",
+          "billed_amount": 110000,
+          "tpa_deducted": 48889
+        },
+        {
+          "id": "li-pharmacy",
+          "description": "Pharmacy, Cardiac Drugs & Essential Medicines (MRP)",
+          "category": "medicines_consumables",
+          "billed_amount": 45000,
+          "tpa_deducted": 20000
+        },
+        {
+          "id": "li-diag",
+          "description": "Coronary Angiography Diagnostics, Echo & Pathology",
+          "category": "diagnostics",
+          "billed_amount": 27000,
+          "tpa_deducted": 12000
+        },
+        {
+          "id": "li-icu",
+          "description": "ICCU Monitoring Stay (1 day @ ₹18,000/day)",
+          "category": "icu",
+          "billed_amount": 18000,
+          "tpa_deducted": 8000
+        }
+      ]
+    },
+    "response": {
+      "content_hash": "mock-audit-differential-365k",
+      "cache_hit": true,
+      "insurer_name": "Star Health and Allied Insurance",
+      "plan_name": "Star Health Gain",
+      "summary": {
+        "total_billed": 365000,
+        "total_tpa_deducted": 162222,
+        "tpa_approved_amount": 202778,
+        "total_permitted_deduction": 73333,
+        "fair_approved_amount": 291667,
+        "recoverable_amount": 88889,
+        "exempt_category_recovery": 88889,
+        "flat_tariff_ame_recovery": 0,
+        "room_rent_excess_deduction": 20000,
+        "copay_deduction": 0,
+        "entitlement_ratio": 0.5556,
+        "proportionate_deduction_percent": 44.44,
+        "is_flat_tariff": false
+      },
+      "audited_items": [
+        {
+          "id": "li-room",
+          "description": "Single AC Room Rent (5 days @ ₹9,000/day)",
+          "category": "room_rent",
+          "billed_amount": 45000,
+          "tpa_deducted": 20000,
+          "permitted_deduction": 20000,
+          "recoverable_amount": 0,
+          "is_irdai_exempt": false,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Excess room rent above ₹5,000/day cap is legally deductible.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "status": "permitted_deduction"
+        },
+        {
+          "id": "li-surgeon",
+          "description": "Interventional Cardiologist & Cath-Lab OT Charges",
+          "category": "surgeon_ot",
+          "billed_amount": 66000,
+          "tpa_deducted": 29333,
+          "permitted_deduction": 29333,
+          "recoverable_amount": 0,
+          "is_irdai_exempt": false,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Associate Medical Expense under differential tariff: 44.44% proportionate deduction permitted.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+          "status": "permitted_deduction"
+        },
+        {
+          "id": "li-doctor",
+          "description": "Anesthetist & Daily Specialist Consultations",
+          "category": "doctor_consultation",
+          "billed_amount": 36000,
+          "tpa_deducted": 16000,
+          "permitted_deduction": 16000,
+          "recoverable_amount": 0,
+          "is_irdai_exempt": false,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Associate Medical Expense under differential tariff: 44.44% proportionate deduction permitted.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+          "status": "permitted_deduction"
+        },
+        {
+          "id": "li-nursing",
+          "description": "Nursing Care & In-Patient Hospital Services",
+          "category": "nursing_hospital_services",
+          "billed_amount": 18000,
+          "tpa_deducted": 8000,
+          "permitted_deduction": 8000,
+          "recoverable_amount": 0,
+          "is_irdai_exempt": false,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Associate Medical Expense under differential tariff: 44.44% proportionate deduction permitted.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+          "status": "permitted_deduction"
+        },
+        {
+          "id": "li-stent",
+          "description": "Drug-Eluting Coronary Stent (MRP Implant Invoice)",
+          "category": "implants",
+          "billed_amount": 110000,
+          "tpa_deducted": 48889,
+          "permitted_deduction": 0,
+          "recoverable_amount": 48889,
+          "is_irdai_exempt": true,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Implants/devices at MRP are strictly exempt from room-rent proportionate deduction.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "status": "illegal_exempt_deduction"
+        },
+        {
+          "id": "li-pharmacy",
+          "description": "Pharmacy, Cardiac Drugs & Essential Medicines (MRP)",
+          "category": "medicines_consumables",
+          "billed_amount": 45000,
+          "tpa_deducted": 20000,
+          "permitted_deduction": 0,
+          "recoverable_amount": 20000,
+          "is_irdai_exempt": true,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Pharmacy/medicines at MRP are strictly exempt from room-rent proportionate deduction.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "status": "illegal_exempt_deduction"
+        },
+        {
+          "id": "li-diag",
+          "description": "Coronary Angiography Diagnostics, Echo & Pathology",
+          "category": "diagnostics",
+          "billed_amount": 27000,
+          "tpa_deducted": 12000,
+          "permitted_deduction": 0,
+          "recoverable_amount": 12000,
+          "is_irdai_exempt": true,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "Diagnostics & pathology are strictly exempt from room-rent proportionate deduction.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "status": "illegal_exempt_deduction"
+        },
+        {
+          "id": "li-icu",
+          "description": "ICCU Monitoring Stay (1 day @ ₹18,000/day)",
+          "category": "icu",
+          "billed_amount": 18000,
+          "tpa_deducted": 8000,
+          "permitted_deduction": 0,
+          "recoverable_amount": 8000,
+          "is_irdai_exempt": true,
+          "is_flat_tariff_protected": false,
+          "exemption_reason": "ICU/ICCU charges are exempt from normal ward room-rent proportionate deduction.",
+          "irdai_citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "status": "illegal_exempt_deduction"
+        }
+      ],
+      "regulatory_flags": [
+        "Illegal proportionate deduction of ₹88,889 applied to IRDAI-exempt categories (implants, pharmacy, diagnostics, ICU) in violation of IRDAI/HLT/REG/CIR/151/06/2020.",
+        "Policy PED waiting period (48 months) exceeds the 36-month statutory cap mandated by IRDAI/HLT/CIR/PRO/84/5/2024 (May 29, 2024)."
+      ],
+      "cited_circulars": [
+        "IRDAI/HLT/REG/CIR/151/06/2020",
+        "IRDAI/HLT/CIR/PRO/84/5/2024"
+      ]
+    }
+  },
+  "claim_audit_flat_tariff": {
+    "summary": {
+      "total_billed": 365000,
+      "total_tpa_deducted": 162222,
+      "tpa_approved_amount": 202778,
+      "total_permitted_deduction": 20000,
+      "fair_approved_amount": 345000,
+      "recoverable_amount": 142222,
+      "exempt_category_recovery": 88889,
+      "flat_tariff_ame_recovery": 53333,
+      "room_rent_excess_deduction": 20000,
+      "copay_deduction": 0,
+      "entitlement_ratio": 0.5556,
+      "proportionate_deduction_percent": 44.44,
+      "is_flat_tariff": true
+    }
+  },
+  "dispute_draft": {
+    "EN": {
+      "content_hash": "mock-dispute-en-88889",
+      "cache_hit": true,
+      "language": "EN",
+      "model_used": "contract-fixture",
+      "subject_line": "Formal Grievance: Unauthorized Proportionate Deduction of ₹88,889 on Claim CLM-XXXX-4892 (IRDAI/HLT/REG/CIR/151/06/2020)",
+      "gro_recipient_email": "gro@starhealth.in",
+      "plain_language_explanation": "Your TPA applied a blanket 44.44% room-rent cut across your entire ₹3,65,000 hospital bill, paying only ₹2,02,778. Under IRDAI Circular dated June 11, 2020, insurers cannot apply proportionate deductions to implants, pharmacy/medicines, diagnostics, or ICU charges. That makes ₹88,889 legally recoverable right now — and if the hospital uses flat/uniform tariffs, your recovery jumps to ₹1,42,222.",
+      "formal_appeal_letter": "To,\nThe Grievance Redressal Officer (GRO),\nStar Health and Allied Insurance (gro@starhealth.in)\n\nSubject: Demand for Re-assessment & Refund of ₹88,889 Unauthorized Deduction — Claim Ref: CLM-XXXX-4892\n\nDear Sir/Madam,\n\nI am writing to formally contest the partial settlement of my hospitalization claim (Star Health Gain, Ref: CLM-XXXX-4892). Against a total hospital bill of ₹3,65,000, the TPA approved only ₹2,02,778 after applying a blanket 44.44% proportionate deduction totaling ₹1,62,222.\n\nPursuant to IRDAI Circular IRDAI/HLT/REG/CIR/151/06/2020 (dated June 11, 2020), proportionate deductions linked to room-rent capping are strictly prohibited on:\n- Implants & Medical Devices (Drug-Eluting Stent — ₹48,889 unlawfully deducted)\n- Pharmacy & Essential Medicines (₹20,000 unlawfully deducted)\n- Diagnostics & Pathology (₹12,000 unlawfully deducted)\n- ICU / ICCU Charges (₹8,000 unlawfully deducted)\n\nLocked Financial Summary (Deterministic Audit):\n- Total Billed Amount: ₹3,65,000\n- TPA Approved Amount: ₹2,02,778\n- Legally Permitted Deduction: ₹73,333\n- Fair IRDAI-Compliant Approval: ₹2,91,667\n- Immediate Recoverable Amount: ₹88,889\n\nPlease re-process this claim and release the balance of ₹88,889 within 15 calendar days per IRDAI Master Circular IRDAI/HLT/CIR/PRO/84/5/2024 (May 29, 2024), failing which I will escalate this grievance to IRDAI Bima Bharosa (https://bimabharosa.irdai.gov.in) and the Office of the Insurance Ombudsman.\n\nSincerely,\n[Policyholder Name — Redacted for Privacy]",
+      "escalation_checklist": [
+        "Attach itemized final hospital bill and separate implant/stent MRP invoice.",
+        "Attach TPA settlement / deduction sheet showing blanket 44.44% deduction.",
+        "If hospital charges uniform rates across rooms, attach signed Flat-Tariff Certificate to unlock ₹1,42,222.",
+        "Email gro@starhealth.in and save the grievance ticket number (15-day SLA).",
+        "If unresolved after 15 days, file on IRDAI Bima Bharosa (bimabharosa.irdai.gov.in); after 30 days, approach Insurance Ombudsman (cioins.co.in)."
+      ],
+      "locked_financial_summary": {
+        "total_billed": 365000,
+        "total_tpa_deducted": 162222,
+        "tpa_approved_amount": 202778,
+        "total_permitted_deduction": 73333,
+        "fair_approved_amount": 291667,
+        "recoverable_amount": 88889
+      },
+      "math_integrity_verified": true,
+      "bank_details": null,
+      "mailto_url": "mailto:gro@starhealth.in?subject=Formal%20Grievance%3A%20Unauthorized%20Proportionate%20Deduction%20of%20%E2%82%B988%2C889"
+    },
+    "HI": {
+      "content_hash": "mock-dispute-hi-88889",
+      "cache_hit": true,
+      "language": "HI",
+      "model_used": "contract-fixture",
+      "subject_line": "औपचारिक शिकायत: क्लेम CLM-XXXX-4892 पर ₹88,889 की अनुचित आनुपातिक कटौती (IRDAI/HLT/REG/CIR/151/06/2020)",
+      "gro_recipient_email": "gro@starhealth.in",
+      "plain_language_explanation": "आपके TPA ने ₹3,65,000 के पूरे अस्पताल बिल पर 44.44% की एकतरफा रूम-रेंट कटौती लगाकर केवल ₹2,02,778 पास किए। IRDAI के 11 जून 2020 के परिपत्र के अनुसार इम्प्लांट/स्टेंट, दवाइयों, जांच (डायग्नोस्टिक्स) और ICU शुल्क पर आनुपातिक कटौती पूरी तरह प्रतिबंधित है। इसलिए ₹88,889 तुरंत वापस मिलने योग्य हैं।",
+      "formal_appeal_letter": "सेवा में,\nशिकायत निवारण अधिकारी (GRO),\nStar Health and Allied Insurance (gro@starhealth.in)\n\nविषय: क्लेम CLM-XXXX-4892 पर ₹88,889 की अवैध कटौती की पुनर्समीक्षा एवं भुगतान का अनुरोध\n\nमहोदय/महोदया,\n\nमैं अपने अस्पताल क्लेम (Star Health Gain, संदर्भ: CLM-XXXX-4892) के आंशिक निपटान पर औपचारिक आपत्ति दर्ज कर रहा/रही हूँ। कुल बिल ₹3,65,000 में से TPA ने ₹1,62,222 की कटौती कर केवल ₹2,02,778 स्वीकृत किए हैं।\n\nIRDAI परिपत्र IRDAI/HLT/REG/CIR/151/06/2020 (11 जून 2020) के तहत निम्न श्रेणियों पर रूम-रेंट आनुपातिक कटौती अवैध है:\n- इम्प्लांट / स्टेंट (₹48,889 की अवैध कटौती)\n- दवाइयाँ एवं फार्मेसी (₹20,000 की अवैध कटौती)\n- डायग्नोस्टिक्स एवं जांच (₹12,000 की अवैध कटौती)\n- ICU / ICCU शुल्क (₹8,000 की अवैध कटौती)\n\nसत्यापित वित्तीय सारांश:\n- कुल बिल राशि: ₹3,65,000\n- TPA द्वारा स्वीकृत राशि: ₹2,02,778\n- वैध अनुमानित कटौती: ₹73,333\n- IRDAI के अनुसार उचित स्वीकृत राशि: ₹2,91,667\n- तुरंत पुनर्प्राप्त करने योग्य राशि: ₹88,889\n\nकृपया IRDAI मास्टर परिपत्र IRDAI/HLT/CIR/PRO/84/5/2024 (29 मई 2024) के अनुसार 15 दिनों में ₹88,889 का भुगतान करें, अन्यथा यह शिकायत बीमा भरोसा पोर्टल और बीमा लोकपाल को भेजी जाएगी।\n\nभवदीय,\n[पॉलिसीधारक का नाम — गोपनीयता हेतु हटाया गया]",
+      "escalation_checklist": [
+        "अस्पताल का विस्तृत अंतिम बिल और स्टेंट/इम्प्लांट MRP इनवॉइस संलग्न करें।",
+        "TPA कटौती विवरण पत्रक (डिडक्शन शीट) की प्रति जोड़ें।",
+        "यदि अस्पताल में फ्लैट टैरिफ लागू है, तो उसका प्रमाणपत्र लगाकर ₹1,42,222 तक का दावा करें।",
+        "gro@starhealth.in पर ईमेल भेजें और शिकायत टिकट संख्या सुरक्षित रखें (15 दिन SLA)।",
+        "15 दिन में समाधान न होने पर bimabharosa.irdai.gov.in पर और 30 दिन बाद बीमा लोकपाल (cioins.co.in) में अपील करें।"
+      ],
+      "locked_financial_summary": {
+        "total_billed": 365000,
+        "total_tpa_deducted": 162222,
+        "tpa_approved_amount": 202778,
+        "total_permitted_deduction": 73333,
+        "fair_approved_amount": 291667,
+        "recoverable_amount": 88889
+      },
+      "math_integrity_verified": true,
+      "bank_details": null,
+      "mailto_url": "mailto:gro@starhealth.in?subject=Claim%20CLM-XXXX-4892%20Grievance"
+    },
+    "MR": {
+      "content_hash": "mock-dispute-mr-88889",
+      "cache_hit": true,
+      "language": "MR",
+      "model_used": "contract-fixture",
+      "subject_line": "औपचारिक तक्रार: क्लेम CLM-XXXX-4892 वर ₹88,889 ची बेकायदेशीर प्रमाणशीर कपात (IRDAI/HLT/REG/CIR/151/06/2020)",
+      "gro_recipient_email": "gro@starhealth.in",
+      "plain_language_explanation": "तुमच्या TPA ने ₹3,65,000 च्या संपूर्ण रुग्णालय बिलावर 44.44% रूम-रेंट कपात लावून फक्त ₹2,02,778 मंजूर केले. IRDAI च्या 11 जून 2020 च्या परिपत्रकानुसार इम्प्लांट/स्टेंट, औषधे, तपासण्या (डायग्नोस्टिक्स) आणि ICU शुल्कावर प्रमाणशीर कपात करता येत नाही. त्यामुळे ₹88,889 तात्काळ परत मिळण्यास पात्र आहेत.",
+      "formal_appeal_letter": "प्रति,\nतक्रार निवारण अधिकारी (GRO),\nStar Health and Allied Insurance (gro@starhealth.in)\n\nविषय: क्लेम CLM-XXXX-4892 मधील ₹88,889 च्या अवैध कपातीची पुनर्तपासणी व परतावा मागणी\n\nमहोदय/महोदया,\n\nमाझ्या रुग्णालय दाव्याच्या (Star Health Gain, संदर्भ: CLM-XXXX-4892) आंशिक मंजुरीविरुद्ध मी ही औपचारिक तक्रार नोंदवत आहे. एकूण ₹3,65,000 बिलापैकी TPA ने ₹1,62,222 कपात करून फक्त ₹2,02,778 मंजूर केले आहेत.\n\nIRDAI परिपत्रक IRDAI/HLT/REG/CIR/151/06/2020 (11 जून 2020) नुसार खालील बाबींवर प्रमाणशीर कपात पूर्णपणे निषिद्ध आहे:\n- इम्प्लांट / स्टेंट (₹48,889 बेकायदेशीर कपात)\n- औषधे व फार्मसी (₹20,000 बेकायदेशीर कपात)\n- तपासण्या व पॅथॉलॉजी (₹12,000 बेकायदेशीर कपात)\n- ICU / ICCU शुल्क (₹8,000 बेकायदेशीर कपात)\n\nपडताळलेला आर्थिक गोषवारा:\n- एकूण रुग्णालय बिल: ₹3,65,000\n- TPA ने मंजूर केलेली रक्कम: ₹2,02,778\n- कायदेशीररित्या अनुज्ञेय कपात: ₹73,333\n- IRDAI नुसार योग्य मंजूर रक्कम: ₹2,91,667\n- तात्काळ परत मिळणारी रक्कम: ₹88,889\n\nकृपया IRDAI मास्टर परिपत्रक IRDAI/HLT/CIR/PRO/84/5/2024 (29 मे 2024) नुसार 15 दिवसांत ₹88,889 परत करावेत, अन्यथा मी IRDAI बिमा भरोसा व विमा लोकपालाकडे दाद मागेन.\n\nआपला/आपली नम्र,\n[पॉलिसीधारकाचे नाव — गोपनीयतेसाठी लपविले आहे]",
+      "escalation_checklist": [
+        "रुग्णालयाचे सविस्तर अंतिम बिल व स्टेंट/इम्प्लांट MRP इनव्हॉइस जोडा.",
+        "TPA ने दिलेले कपात पत्रक (डिडक्शन शीट) जोडा.",
+        "रुग्णालयाचे फ्लॅट-टॅरिफ प्रमाणपत्र असल्यास ते जोडून ₹1,42,222 ची मागणी करा.",
+        "gro@starhealth.in वर ईमेल पाठवून तक्रार क्रमांक जतन करा (15 दिवस SLA).",
+        "15 दिवसांत तोडगा न निघाल्यास bimabharosa.irdai.gov.in व 30 दिवसांनंतर विमा लोकपालाकडे (cioins.co.in) तक्रार दाखल करा."
+      ],
+      "locked_financial_summary": {
+        "total_billed": 365000,
+        "total_tpa_deducted": 162222,
+        "tpa_approved_amount": 202778,
+        "total_permitted_deduction": 73333,
+        "fair_approved_amount": 291667,
+        "recoverable_amount": 88889
+      },
+      "math_integrity_verified": true,
+      "bank_details": null,
+      "mailto_url": "mailto:gro@starhealth.in?subject=Claim%20CLM-XXXX-4892%20Grievance"
+    }
+  }
+}

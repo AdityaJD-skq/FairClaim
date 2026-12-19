@@ -1,0 +1,27 @@
+{
+  "fixture_id": "star_health_gain",
+  "insurer_name": "Star Health and Allied Insurance",
+  "plan_name": "Star Health Gain",
+  "sum_insured": 500000,
+  "room_rent_limit_type": "percent_of_si",
+  "room_rent_limit_percent": 1.0,
+  "room_rent_cap_per_day": 5000,
+  "icu_limit_per_day": 10000,
+  "copay_percent": 0.0,
+  "ped_waiting_months": 48,
+  "policy_tenure_months": 64,
+  "consumables_covered": false,
+  "restoration_benefit": false,
+  "disease_sub_limits": [
+    "Cataract capped at ₹40,000 per eye",
+    "Modern treatment sub-limit applicable"
+  ],
+  "gro_email": "gro@starhealth.in",
+  "synthetic_pii_present_in_pdf": [
+    "Policyholder Name: Rajesh Sharma",
+    "Mobile: +91 98201 44512",
+    "PAN: ABCDE1234F",
+    "Aadhaar: 4512 8890 3312",
+    "Policy No: P/161115/01/2021/004892"
+  ]
+}

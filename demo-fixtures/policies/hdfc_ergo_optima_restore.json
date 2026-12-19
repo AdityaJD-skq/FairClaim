@@ -1,0 +1,17 @@
+{
+  "fixture_id": "hdfc_ergo_optima_restore",
+  "insurer_name": "HDFC ERGO General Insurance",
+  "plan_name": "HDFC ERGO Optima Restore",
+  "sum_insured": 1000000,
+  "room_rent_limit_type": "no_cap",
+  "room_rent_limit_percent": null,
+  "room_rent_cap_per_day": null,
+  "icu_limit_per_day": null,
+  "copay_percent": 0.0,
+  "ped_waiting_months": 36,
+  "policy_tenure_months": 72,
+  "consumables_covered": true,
+  "restoration_benefit": true,
+  "disease_sub_limits": [],
+  "gro_email": "grievance@hdfcergo.com"
+}

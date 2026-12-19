@@ -1,0 +1,17 @@
+{
+  "fixture_id": "niva_bupa_health_plus",
+  "insurer_name": "Niva Bupa Health Insurance",
+  "plan_name": "Niva Bupa Health+",
+  "sum_insured": 1000000,
+  "room_rent_limit_type": "fixed_per_day",
+  "room_rent_limit_percent": null,
+  "room_rent_cap_per_day": 7500,
+  "icu_limit_per_day": 15000,
+  "copay_percent": 10.0,
+  "ped_waiting_months": 36,
+  "policy_tenure_months": 42,
+  "consumables_covered": false,
+  "restoration_benefit": true,
+  "disease_sub_limits": ["Joint replacement waiting period: 24 months"],
+  "gro_email": "grievance@nivabupa.com"
+}

@@ -1,0 +1,174 @@
+{
+  "version": "2026.1",
+  "jurisdiction": "India (IRDAI)",
+  "effective_circulars": {
+    "IRDAI_JUNE_2020": {
+      "id": "IRDAI_JUNE_2020",
+      "circular_number": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "date": "2020-06-11",
+      "title": "Guidelines on Standardization in Health Insurance — Proportionate Deduction & Associate Medical Expenses",
+      "key_provisions": [
+        "Proportionate deduction on room-rent excess cannot be applied to pharmacy/drugs, consumables, diagnostics, implants/devices, or ICU charges.",
+        "Clause 2(c): Where a hospital does not follow differential room-category billing (flat/uniform tariff), insurers MUST NOT apply proportionate deduction on Associate Medical Expenses."
+      ]
+    },
+    "IRDAI_MAY_2024": {
+      "id": "IRDAI_MAY_2024",
+      "circular_number": "IRDAI/HLT/CIR/PRO/84/5/2024",
+      "date": "2024-05-29",
+      "title": "Master Circular on Health Insurance Business",
+      "key_provisions": [
+        "Moratorium Period reduced from 96 months (8 years) to 60 continuous months (5 years): claims cannot be contested for non-disclosure or misrepresentation except in cases of established fraud.",
+        "Maximum Pre-Existing Disease (PED) waiting period capped at 36 months (3 years) across retail health insurance policies.",
+        "Cashless pre-authorization decision SLA: 1 hour from receipt of request.",
+        "Final discharge cashless authorization SLA: 3 hours from receipt of discharge request.",
+        "Standardized List I (non-payable items) remains excluded unless covered by a consumables rider."
+      ]
+    }
+  },
+  "thresholds": {
+    "moratorium_months": 60,
+    "max_ped_waiting_months": 36,
+    "cashless_admission_sla_hours": 1,
+    "cashless_discharge_sla_hours": 3,
+    "ombudsman_claim_limit_inr": 5000000,
+    "gro_resolution_sla_days": 15,
+    "ombudsman_waiting_days": 30
+  },
+  "categories": {
+    "room_rent": {
+      "label": "Room Rent & Bed Charges",
+      "group": "room",
+      "irdai_exempt_from_proportionate": false,
+      "exempt_under_flat_tariff": false,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "plain_rule": "Only the excess room rent above your policy's daily room-rent cap is legally deductible."
+    },
+    "surgeon_ot": {
+      "label": "Surgeon, Procedure & OT Charges",
+      "group": "associate_medical_expenses",
+      "irdai_exempt_from_proportionate": false,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+      "plain_rule": "Proportionate deduction allowed only if the hospital charges differential rates by room category; prohibited for flat/uniform tariff hospitals."
+    },
+    "doctor_consultation": {
+      "label": "Anesthetist & Doctor Consultations",
+      "group": "associate_medical_expenses",
+      "irdai_exempt_from_proportionate": false,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+      "plain_rule": "Treated as Associate Medical Expenses: exempt if the hospital follows a flat/uniform tariff schedule."
+    },
+    "nursing_hospital_services": {
+      "label": "Nursing & In-Patient Hospital Services",
+      "group": "associate_medical_expenses",
+      "irdai_exempt_from_proportionate": false,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))",
+      "plain_rule": "Exempt from proportionate deduction where nursing charges do not vary by room category (flat tariff)."
+    },
+    "implants": {
+      "label": "Implants, Stents & Medical Devices",
+      "group": "exempt",
+      "irdai_exempt_from_proportionate": true,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "plain_rule": "Implant and device charges billed at MRP are strictly exempt from room-rent proportionate deduction."
+    },
+    "medicines_consumables": {
+      "label": "Pharmacy, Medicines & Essential Drugs",
+      "group": "exempt",
+      "irdai_exempt_from_proportionate": true,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "plain_rule": "Cost of pharmacy, medicines, and essential drugs at MRP is strictly exempt from proportionate deduction."
+    },
+    "diagnostics": {
+      "label": "Diagnostics, Pathology & Imaging",
+      "group": "exempt",
+      "irdai_exempt_from_proportionate": true,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "plain_rule": "Pathology, MRI, CT, and lab diagnostics are exempt from room-rent proportionate deduction."
+    },
+    "icu": {
+      "label": "ICU / ICCU Charges",
+      "group": "exempt",
+      "irdai_exempt_from_proportionate": true,
+      "exempt_under_flat_tariff": true,
+      "is_non_payable": false,
+      "citation": "IRDAI/HLT/REG/CIR/151/06/2020",
+      "plain_rule": "ICU/ICCU stays are exempt from normal ward room-rent proportionate deduction."
+    },
+    "non_payable": {
+      "label": "IRDAI List I Non-Payable Items",
+      "group": "excluded",
+      "irdai_exempt_from_proportionate": false,
+      "exempt_under_flat_tariff": false,
+      "is_non_payable": true,
+      "citation": "IRDAI/HLT/CIR/PRO/84/5/2024 (List I)",
+      "plain_rule": "Standard non-medical items (gloves, admission kit, toiletries) are excluded unless your policy includes a consumables cover rider."
+    }
+  },
+  "gro_escalation": {
+    "levels": [
+      {
+        "level": 1,
+        "authority": "Insurer Grievance Redressal Officer (GRO)",
+        "sla": "15 calendar days",
+        "action": "Send the formal appeal email with itemized bill, TPA deduction sheet, hospital tariff certificate (if flat tariff), and IRDAI circular citations."
+      },
+      {
+        "level": 2,
+        "authority": "IRDAI Bima Bharosa Portal (IGMS)",
+        "portal_url": "https://bimabharosa.irdai.gov.in",
+        "email": "complaints@irdai.gov.in",
+        "toll_free": "155255 / 1800-4254-732",
+        "sla": "Escalate if GRO rejects or does not resolve within 15 days",
+        "action": "Log a grievance token under 'Health Claim — Partial Settlement / Unauthorized Deduction' attaching the GRO ticket number."
+      },
+      {
+        "level": 3,
+        "authority": "Office of the Insurance Ombudsman (CIOINS)",
+        "portal_url": "https://www.cioins.co.in",
+        "claim_limit_inr": 5000000,
+        "sla": "File after 30 days of unresolved GRO complaint (no lawyer or fee required)",
+        "action": "Submit Form VI-A online to the Ombudsman jurisdiction covering your residential address or insurer branch."
+      }
+    ],
+    "insurer_directory": {
+      "star health": {
+        "display_name": "Star Health and Allied Insurance",
+        "gro_email": "gro@starhealth.in",
+        "toll_free": "1800-425-2255",
+        "grievance_portal": "https://www.starhealth.in/grievance-redressal"
+      },
+      "niva bupa": {
+        "display_name": "Niva Bupa Health Insurance",
+        "gro_email": "grievance@nivabupa.com",
+        "toll_free": "1860-500-8888",
+        "grievance_portal": "https://www.nivabupa.com/grievance-redressal.html"
+      },
+      "hdfc ergo": {
+        "display_name": "HDFC ERGO General Insurance",
+        "gro_email": "grievance@hdfcergo.com",
+        "toll_free": "022-6234-6234",
+        "grievance_portal": "https://www.hdfcergo.com/customer-voice/grievance-redressal"
+      },
+      "default": {
+        "display_name": "Insurer Grievance Redressal Officer",
+        "gro_email": "complaints@irdai.gov.in",
+        "toll_free": "155255",
+        "grievance_portal": "https://bimabharosa.irdai.gov.in"
+      }
+    }
+  }
+}

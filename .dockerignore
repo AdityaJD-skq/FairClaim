@@ -1,0 +1,15 @@
+.git
+.gitignore
+frontend/
+demo-fixtures/pitch/
+backend/.venv/
+.venv/
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.env
+.env.*
+*.pem
+*service-account*.json
+*credentials*.json
+README.md

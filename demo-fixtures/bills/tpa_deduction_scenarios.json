@@ -1,0 +1,47 @@
+{
+  "scenarios": [
+    {
+      "id": "differential_tariff_88889",
+      "label": "Differential Tariff Hospital (June 2020 Exemptions)",
+      "is_flat_tariff": false,
+      "total_billed": 365000,
+      "total_tpa_deducted": 162222,
+      "tpa_approved_amount": 202778,
+      "total_permitted_deduction": 73333,
+      "fair_approved_amount": 291667,
+      "recoverable_amount": 88889,
+      "breakdown": {
+        "implants_stent_recovery": 48889,
+        "pharmacy_drugs_recovery": 20000,
+        "diagnostics_recovery": 12000,
+        "icu_recovery": 8000
+      },
+      "circular": "IRDAI/HLT/REG/CIR/151/06/2020"
+    },
+    {
+      "id": "flat_tariff_142222",
+      "label": "Flat / Uniform Tariff Hospital (Clause 2(c) Protection)",
+      "is_flat_tariff": true,
+      "total_billed": 365000,
+      "total_tpa_deducted": 162222,
+      "tpa_approved_amount": 202778,
+      "total_permitted_deduction": 20000,
+      "fair_approved_amount": 345000,
+      "recoverable_amount": 142222,
+      "breakdown": {
+        "exempt_category_recovery": 88889,
+        "flat_tariff_ame_recovery": 53333,
+        "legitimate_room_excess": 20000
+      },
+      "circular": "IRDAI/HLT/REG/CIR/151/06/2020 (Clause 2(c))"
+    },
+    {
+      "id": "moratorium_60_months",
+      "label": "Post-60-Month Non-Disclosure Repudiation Block",
+      "policy_tenure_months": 64,
+      "claim_rejected_for_non_disclosure": true,
+      "expected_flag": "CRITICAL MORATORIUM VIOLATION",
+      "circular": "IRDAI/HLT/CIR/PRO/84/5/2024"
+    }
+  ]
+}

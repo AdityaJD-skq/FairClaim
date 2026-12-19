@@ -1,0 +1,68 @@
+{
+  "bill_id": "apollo-cardiac-365k-anon",
+  "hospital_type": "Network Multi-Specialty Hospital (Anonymized)",
+  "procedure": "Coronary Angioplasty with Single Drug-Eluting Stent",
+  "total_billed": 365000,
+  "policy_sum_insured": 500000,
+  "room_rent_cap_per_day": 5000,
+  "actual_room_rent_per_day": 9000,
+  "days_admitted": 5,
+  "line_items": [
+    {
+      "id": "li-room",
+      "description": "Single AC Room Rent (5 days @ ₹9,000/day)",
+      "category": "room_rent",
+      "billed_amount": 45000,
+      "tpa_deducted": 20000
+    },
+    {
+      "id": "li-surgeon",
+      "description": "Interventional Cardiologist & Cath-Lab OT Charges",
+      "category": "surgeon_ot",
+      "billed_amount": 66000,
+      "tpa_deducted": 29333
+    },
+    {
+      "id": "li-doctor",
+      "description": "Anesthetist & Daily Specialist Consultations",
+      "category": "doctor_consultation",
+      "billed_amount": 36000,
+      "tpa_deducted": 16000
+    },
+    {
+      "id": "li-nursing",
+      "description": "Nursing Care & In-Patient Hospital Services",
+      "category": "nursing_hospital_services",
+      "billed_amount": 18000,
+      "tpa_deducted": 8000
+    },
+    {
+      "id": "li-stent",
+      "description": "Drug-Eluting Coronary Stent (MRP Implant Invoice)",
+      "category": "implants",
+      "billed_amount": 110000,
+      "tpa_deducted": 48889
+    },
+    {
+      "id": "li-pharmacy",
+      "description": "Pharmacy, Cardiac Drugs & Essential Medicines (MRP)",
+      "category": "medicines_consumables",
+      "billed_amount": 45000,
+      "tpa_deducted": 20000
+    },
+    {
+      "id": "li-diag",
+      "description": "Coronary Angiography Diagnostics, Echo & Pathology",
+      "category": "diagnostics",
+      "billed_amount": 27000,
+      "tpa_deducted": 12000
+    },
+    {
+      "id": "li-icu",
+      "description": "ICCU Monitoring Stay (1 day @ ₹18,000/day)",
+      "category": "icu",
+      "billed_amount": 18000,
+      "tpa_deducted": 8000
+    }
+  ]
+}
